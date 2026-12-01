@@ -6,6 +6,26 @@
     <title>Duck's Server - Carregando</title>
     <meta property="og:title" content="Duck's Server">
     <meta property="og:description" content="Regras e tela de carregamento do Duck's Server">
+    <script>
+        window.DuckLog = [];
+        window.onerror = function (message, source, line) {
+            window.DuckLog.push(message + " @" + String(source).split("/").pop() + ":" + line);
+        };
+        if (/[?&]debug=1/.test(window.location.search)) {
+            setInterval(function () {
+                if (!document.body) return;
+                var box = document.getElementById("debug-log");
+                if (!box) {
+                    box = document.createElement("pre");
+                    box.id = "debug-log";
+                    box.style.cssText = "position:fixed;left:0;top:0;z-index:9999;margin:0;padding:6px;max-width:60%;background:#fff;color:#b00;font:14px monospace;white-space:pre-wrap";
+                    document.body.appendChild(box);
+                }
+                box.innerHTML = "";
+                box.appendChild(document.createTextNode(navigator.userAgent + "\n" + (window.DuckLog.length ? window.DuckLog.join("\n") : "sem erros")));
+            }, 500);
+        }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">

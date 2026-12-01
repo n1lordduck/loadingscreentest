@@ -27,7 +27,8 @@ Duck.Spotlight = (function () {
         var cloud = document.getElementById("rule-cloud").getBoundingClientRect();
         var polaroid = document.getElementById("polaroid").getBoundingClientRect();
         var clearOfCloud = cloud.left - card.right >= GAP_PX || card.bottom <= cloud.top;
-        var clearOfPolaroid = polaroid.top - card.bottom >= GAP_PX / 2 || document.getElementById("polaroid").style.display === "none";
+        var font = parseFloat(document.documentElement.style.fontSize) || 16;
+        var clearOfPolaroid = polaroid.top - card.bottom >= -1.4 * font || document.getElementById("polaroid").style.display === "none";
         return clearOfCloud && clearOfPolaroid;
     }
 

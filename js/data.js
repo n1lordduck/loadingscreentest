@@ -63,54 +63,56 @@ Duck.Data = {
     },
 
     update: {
-        version: "v4.0.0",
-        title: "Tra-La-Laaaaaaaaaaaaaaaaaa!",
+        version: "v4.1.0",
+        title: "Ho Ho Hooo!",
         sections: [
             { title: "Novidades", blocks: [
-                { text: "Muito mais conteúdo, desde conquistas, missões, killeffects, killeffects que se pegam com conquistas, mais uma conquista secreta, e o que mais eu consegui fazer no final da tarde de ontem e a tarde de hoje e a madrugada de segunda!" }
+                { text: "O Natal chegou no servidor! Eventos de mundo novos que aparecem sozinhos no mapa, telefones públicos com missões, a loja toda de Natal, músicas novas feitas do zero, e minha dor entregue como um update." },
+                { text: "Vai ter mais coisas durante o mês, e o evento dura até janeiro. Isso aqui é um testezinho pra ver o que vocês acham dos eventos e eu fazer mais." }
             ]},
-            { title: "Conquistas", blocks: [
-                { items: ["50 conquistas novas!"] },
-                { text: "Kills totais, armas do HL2 (crossbow, RPG, .357, SLAM, SMG, shotgun...), sequências, multikills (Double, Triple e Mega Kill), kill de longe, encerrar a sequência dos outros, nêmesis, mortes por queda, tempo de jogo, loja, caixas, duelos, medalhas e mais." },
+            { title: "World Events", blocks: [
+                { text: "São eventos que acontecem entre períodos, com cutscenes e uma questline, e um boss normalmente." },
                 { items: [
-                    "Algumas são secretas.",
-                    "Todas dá pra pegar jogando normal.",
-                    "Os DuckPoints de cada conquista seguem a raridade, como sempre, mas ajustei pra umas conquistas dar mais duckpoints."
+                    "6 eventos de Natal que aparecem sozinhos pelo mapa durante o mês todo, cada um com cutscene, música própria e recompensa. Nenhum é igual ao outro, e vocês vão ter que descobrir quais são!",
+                    "O primeiro aparece uns 20 minutos depois do servidor ligar, e depois de cada um tem 30 minutos de descanso. Só um evento por vez.",
+                    "Quem estiver longe não recebe música nem HUD do evento, só quem participa ou está perto."
                 ]}
             ]},
-            { title: "Duck's Store: Kill Effects", blocks: [
+            { title: "Telefones", blocks: [
                 { items: [
-                    "20 kill effects novos, e vários são bem mais elaborados: o corpo é fatiado, escorre como areia, vira holograma, cai por um portal infinito, é esmagado por uma cruz de pedra gigante e muito mais.",
-                    "19 kill effects agora são destravados por conquistas. Eles saem da loja, não custam DuckPoints e ficam seus de graça quando você desbloqueia a conquista. **Quem já tinha comprado algum continua com ele.**",
-                    "Exemplos: o do pé de cabra gigante pra quem mata 100 com o crowbar, Cruz de Pedra pra quem faz 100 kills seguidas, Poeira pra quem chega em 5.000 kills.",
-                    "Toque de Midas agora fica realmente dourado, e enquanto equipado dá +25% de DuckPoints nos seus ganhos.",
-                    "O Raio Encolhedor ganhou uma arminha alien."
+                    "Telefones públicos aparecem pelo mapa, bem longe uns dos outros, e tocam quando você chega perto.",
+                    "7 missões por enquanto, com recompensa em DuckPoints. Quem está no modo build não consegue usar.",
+                    "Enquanto um evento de Natal está rolando, os telefones somem."
                 ]}
             ]},
-            { title: "Doadores", blocks: [
+            { title: "Duck's Store: Natal", blocks: [
                 { items: [
-                    "Todo doador recebeu 10.000 DuckPoints (uma vez só, com popup) como agradecimento.",
-                    "Doadores agora ganham 1.5x de DuckPoints nos ganhos normais (conquistas, killstreaks, medalhas, minigames). Apostas e caixas ficam de fora.",
-                    "Se você é doador e usa o Toque de Midas, os bônus somam.",
-                    "**Staffs que eram doadores e não conseguiam comprar sweps de doadores (atual só um, mas vai ter mais sweps no futuro) agora conseguem efetuar a compra.**"
+                    "Dezembro virou a temporada de Natal da loja: os doces viram bengalas doces, e a loja ganhou neve e pisca-pisca.",
+                    "5 nameplates de Natal novas: Nevasca de Natal, Pisca-Pisca, Enfeites de Natal, Bengalas Penduradas e Trenó Voador. Mais estão vindo.",
+                    "Espírito de Natal por 100k de bengalas.",
+                    "Abas com itens novos agora mostram um NEW até você abrir, e a loja guarda o catálogo no seu PC pra abrir mais rápido.",
+                    "Os itens de Natal só ficam compráveis em dezembro, mas continuam equipáveis pra sempre por quem comprou."
                 ]}
             ]},
-            { title: "Bounties", blocks: [
+            { title: "iFruit (celular do GTA 6)", blocks: [
                 { items: [
-                    "Sistema de bounties para colocar recompensas na cabeça dos outros, cooldown de 30 minutos por bounty.",
-                    "Apenas uma recompensa pode ser colocada por pessoa, e ela tem um limite de até 5 milhões."
+                    "Puxa pra baixo e abre o painel. Tela de bloqueio com papel de parede, notificações, senha e padrão de toque.",
+                    "Painel rápido com modo avião, não perturbe e silencioso. Toques e avisos configuráveis, e traduções automáticas.",
+                    "App Telefone com Recentes, Favoritos e Contatos, chamadas de voz e círculos de contatos: normal, amigo, amigo próximo e bloqueado.",
+                    "WhatUp com confirmação de envio e leitura, aviso de digitando, status com texto ou foto e bloqueio de verdade.",
+                    "Calculadora, Notas, Lembretes, Clima, WAiNK e Configurações. Dá pra organizar os apps com várias páginas.",
+                    "No servidor o BuckMe saiu e entrou o Pix, pra mandar DuckPoints entre jogadores direto pelo celular.",
+                    "Modelos e texturas do celular vão pelo CDN, comprimidos, então a entrada no servidor não fica mais pesada."
                 ]}
             ]},
-            { title: "Missões", blocks: [
-                { text: "Sistema de missões simples para focar no sandbox alheio, apenas uma prova de conceito, esperamos mais sugestões! Criei uma tag de \"missão\" no canal de sugestões." }
+            { title: "Músicas e sons", blocks: [
+                { items: ["Trilhas novas feitas do zero pros eventos.", "Efeitos sonoros novos."]}
             ]},
-            { title: "Loading screen", blocks: [
-                { items: ["Novas variações feitas, e musiquinhas."] }
-            ]},
-            { title: "Bug fixes", blocks: [
+            { title: "Otimização", blocks: [
                 { items: [
-                    "Pesca voltou a funcionar, mas a água que tu for usar para pescar precisa ter uma profundidade.",
-                    "Alguns sons de efeitos ficavam tocando no mapa depois que o efeito acabava, isso foi consertado."
+                    "Os sons do Natal foram comprimidos, de 9 MB pra 5,8 MB. O download na hora de entrar ficou bem mais leve.",
+                    "Os modelos e as texturas dos eventos foram reduzidos e já vão junto, sem precisar baixar nada da Workshop.",
+                    "Nada dos eventos pode ser pego com physgun nem mexido com a toolgun."
                 ]}
             ]}
         ]

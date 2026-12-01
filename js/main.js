@@ -62,30 +62,31 @@ window.Duck = Duck;
         if (Duck.Loading.ready) Duck.Loading.repaint();
     };
 
+    function step(fn) {
+        try {
+            fn();
+        } catch (error) {
+            if (window.DuckLog) window.DuckLog.push("boot: " + (error && error.message ? error.message : error));
+        }
+    }
+
     function boot() {
-        fillText("title-sub", Duck.Theme.current().subtitle);
-        fillText("anniversary-text", Duck.Data.anniversary);
-        fillText("discord", Duck.Data.discord);
-        fillCommands();
-        Duck.Scene.start(document.getElementById("scene"));
-        Duck.Rules.start();
-        Duck.Rules.ready = true;
-        Duck.Update.start();
-        Duck.Update.ready = true;
-        Duck.Update.layout();
-        Duck.Notice.start();
-        Duck.Notice.ready = true;
-        Duck.Notice.layout();
-        Duck.Spotlight.start();
-        Duck.Spotlight.ready = true;
-        Duck.Spotlight.layout();
-        Duck.Loading.start();
-        Duck.Loading.ready = true;
-        Duck.Gallery.start();
-        Duck.Music.start();
-        bindSound();
-        unlockAudioOnInput();
-        paintStatic(Duck.Scene.scale());
+        step(function () {
+            fillText("title-sub", Duck.Theme.current().subtitle);
+            fillText("anniversary-text", Duck.Data.anniversary);
+            fillText("discord", Duck.Data.discord);
+            fillCommands();
+        });
+        step(function () { Duck.Scene.start(document.getElementById("scene")); });
+        step(function () { Duck.Rules.start(); Duck.Rules.ready = true; });
+        step(function () { Duck.Update.start(); Duck.Update.ready = true; Duck.Update.layout(); });
+        step(function () { Duck.Notice.start(); Duck.Notice.ready = true; Duck.Notice.layout(); });
+        step(function () { Duck.Spotlight.start(); Duck.Spotlight.ready = true; Duck.Spotlight.layout(); });
+        step(function () { Duck.Loading.start(); Duck.Loading.ready = true; });
+        step(function () { Duck.Gallery.start(); });
+        step(function () { bindSound(); unlockAudioOnInput(); });
+        step(function () { Duck.Music.start(); });
+        step(function () { paintStatic(Duck.Scene.scale()); });
     }
 
     boot();
