@@ -1,0 +1,584 @@
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #79c4f2;
+    font-family: "Nunito", "Trebuchet MS", sans-serif;
+    color: #2d3b5c;
+}
+
+canvas {
+    display: block;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: pixelated;
+}
+
+#scene {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Title */
+
+#title {
+    position: absolute;
+    left: 1.5rem;
+    top: 0.8rem;
+}
+
+#title-duck {
+    position: absolute;
+    left: 0;
+    top: -0.4rem;
+}
+
+#title-text {
+    margin-left: 8.4rem;
+    padding-top: 1.2rem;
+}
+
+#title h1 {
+    margin: 0;
+    font-family: "Fredoka", "Trebuchet MS", sans-serif;
+    font-size: 2.6rem;
+    line-height: 1;
+    color: #ffffff;
+    -webkit-text-stroke: 0.12rem #182032;
+    text-shadow: 0 0.22rem 0 #182032;
+    letter-spacing: 0.04rem;
+}
+
+#title p {
+    margin: 0.35rem 0 0 0.1rem;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #182032;
+}
+
+/* Server chips */
+
+#chips {
+    position: absolute;
+    right: 1.5rem;
+    top: 1.2rem;
+    text-align: right;
+}
+
+.chip {
+    display: none;
+    float: right;
+    clear: right;
+    margin-bottom: 0.4rem;
+    padding: 0.25rem 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #fff3d6;
+    background: #283250;
+    border: 0.15rem solid #182032;
+    border-radius: 1rem;
+    box-shadow: 0 0.2rem 0 #182032;
+}
+
+/* Rule cloud */
+
+.rule-cloud {
+    position: absolute;
+    left: 50%;
+    top: 6%;
+    -webkit-transition: opacity 0.3s, -webkit-transform 0.3s;
+    transition: opacity 0.3s, transform 0.3s;
+    -webkit-animation: floaty 6s ease-in-out infinite;
+    animation: floaty 6s ease-in-out infinite;
+}
+
+.rule-cloud-out {
+    opacity: 0;
+    -webkit-transform: scale(0.9);
+    transform: scale(0.9);
+}
+
+.rule-cloud-in {
+    opacity: 1;
+    -webkit-transform: scale(1);
+    transform: scale(1);
+}
+
+@-webkit-keyframes floaty {
+    0%, 100% { margin-top: 0; }
+    50% { margin-top: -0.5rem; }
+}
+
+@keyframes floaty {
+    0%, 100% { margin-top: 0; }
+    50% { margin-top: -0.5rem; }
+}
+
+#rule-cloud-sprite {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+#rule-text {
+    position: absolute;
+    display: table;
+    overflow: hidden;
+    color: #2d3b5c;
+}
+
+#rule-inner {
+    display: table-cell;
+    vertical-align: middle;
+}
+
+#rule-title {
+    margin: 0 0 0.45em 0;
+    font-family: "Fredoka", "Trebuchet MS", sans-serif;
+    font-size: 1.45em;
+    line-height: 1.1;
+}
+
+.rule-number {
+    display: inline-block;
+    min-width: 1.35em;
+    height: 1.35em;
+    margin-right: 0.35em;
+    line-height: 1.35em;
+    text-align: center;
+    font-size: 0.85em;
+    color: #182032;
+    background: #ffd23f;
+    border: 0.12em solid #182032;
+    border-radius: 0.7em;
+    vertical-align: 0.1em;
+}
+
+.rule-part {
+    font-size: 0.6em;
+    color: #6b7a99;
+}
+
+.rule-item {
+    margin: 0 0 0.45em 0;
+    font-size: 0.92em;
+    font-weight: 700;
+    line-height: 1.32;
+}
+
+.rule-tag {
+    display: inline-block;
+    margin-right: 0.35em;
+    padding: 0 0.35em;
+    font-size: 0.78em;
+    font-weight: 800;
+    color: #fff3d6;
+    background: #3fa7f5;
+    border-radius: 0.3em;
+}
+
+/* Section dots (small cloud sprites) */
+
+#rule-dots {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    text-align: center;
+}
+
+.rule-dot {
+    position: relative;
+    display: inline-block;
+    margin: 0 0.15rem;
+    -webkit-transition: -webkit-transform 0.3s;
+    transition: transform 0.3s;
+}
+
+.rule-dot-label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 34%;
+    font-family: "Fredoka", "Trebuchet MS", sans-serif;
+    font-weight: 700;
+    color: #2d3b5c;
+    text-align: center;
+}
+
+.rule-dot-crown {
+    position: absolute;
+    left: 50%;
+    top: -1.6rem;
+    margin-left: -0.5rem;
+    display: none;
+}
+
+.rule-dot-active {
+    -webkit-transform: translateY(-0.3rem);
+    transform: translateY(-0.3rem);
+}
+
+.rule-dot-active .rule-dot-crown {
+    display: block;
+}
+
+/* Center row: Discord, slots */
+
+#center-row {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    text-align: center;
+}
+
+.badge {
+    display: inline-block;
+    margin: 0 0.35rem;
+    padding: 0.35rem 1rem;
+    font-family: "Fredoka", "Trebuchet MS", sans-serif;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    vertical-align: middle;
+    border: 0.18rem solid #182032;
+    border-radius: 1.4rem;
+    box-shadow: 0 0.25rem 0 #182032;
+}
+
+.badge-discord {
+    color: #ffffff;
+    background: #5865f2;
+}
+
+.badge-slots {
+    display: none;
+    color: #fff3d6;
+    background: #283250;
+}
+
+/* Notice card: map collection */
+
+#notice {
+    position: absolute;
+    left: 1.6rem;
+    top: 20rem;
+    width: 19rem;
+    box-sizing: border-box;
+    padding: 0.7rem 0.7rem 0.5rem;
+    color: #ffffff;
+    background: #e8443a;
+    border: 0.2rem solid #182032;
+    border-radius: 0.9rem;
+    box-shadow: 0 0.35rem 0 #182032;
+}
+
+#notice:after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+#notice-badge {
+    position: absolute;
+    top: -0.95rem;
+    left: 0.9rem;
+    padding: 0.1rem 0.7rem;
+    font-family: "Fredoka", "Trebuchet MS", sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.2rem;
+    color: #182032;
+    background: #ffd23f;
+    border: 0.15rem solid #182032;
+    border-radius: 1rem;
+    -webkit-transform: rotate(-4deg);
+    transform: rotate(-4deg);
+}
+
+#notice-qr {
+    float: left;
+    margin-right: 0.7rem;
+    padding: 0.2rem;
+    line-height: 0;
+    background: #ffffff;
+    border: 0.15rem solid #182032;
+    border-radius: 0.5rem;
+}
+
+#notice-qr canvas {
+    display: block;
+}
+
+#notice-body {
+    overflow: hidden;
+}
+
+#notice h3 {
+    margin: 0 0 0.2rem;
+    font-family: "Fredoka", "Trebuchet MS", sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.1;
+    color: #ffe25a;
+}
+
+#notice p {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1.22;
+}
+
+#notice strong {
+    font-family: "Fredoka", "Trebuchet MS", sans-serif;
+    font-size: 0.82rem;
+    color: #ffe25a;
+}
+
+/* Loading card */
+
+#progress {
+    position: absolute;
+    left: 50%;
+    bottom: 11.5rem;
+    width: 44rem;
+    margin-left: -22rem;
+    padding: 0.9rem 1.2rem 0.8rem;
+    box-sizing: border-box;
+    color: #fff3d6;
+    background: #283250;
+    border: 0.2rem solid #182032;
+    border-radius: 0.8rem;
+    box-shadow: 0 0.4rem 0 #182032, inset 0 0.15rem 0 rgba(255, 255, 255, 0.14), inset 0 -0.2rem 0 rgba(0, 0, 0, 0.18);
+}
+
+#progress-head {
+    position: relative;
+    height: 1.4rem;
+    margin-bottom: 0.6rem;
+}
+
+#progress-status {
+    position: absolute;
+    left: 0;
+    right: 5rem;
+    top: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-weight: 800;
+    font-size: 0.95rem;
+}
+
+#progress-pct {
+    position: absolute;
+    right: -0.4rem;
+    top: -0.9rem;
+    min-width: 3.4rem;
+    padding: 0.05rem 0.5rem;
+    box-sizing: border-box;
+    font-family: "Fredoka", "Trebuchet MS", sans-serif;
+    font-size: 1.35rem;
+    line-height: 1.7rem;
+    text-align: center;
+    color: #182032;
+    background: #ffd23f;
+    border: 0.17rem solid #182032;
+    border-radius: 1rem;
+    box-shadow: 0 0.2rem 0 #182032;
+    -webkit-transition: -webkit-transform 0.14s;
+    transition: transform 0.14s;
+}
+
+#progress-pct.pop {
+    -webkit-transform: scale(1.18);
+    transform: scale(1.18);
+}
+
+#progress-track {
+    position: relative;
+    margin-top: 1.1rem;
+}
+
+#progress-bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+}
+
+#progress-duck {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 2;
+}
+
+#progress-file {
+    margin-top: 0.5rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #a5b2ce;
+}
+
+/* Sound toggle */
+
+#sound-button {
+    position: absolute;
+    right: 1.5rem;
+    bottom: 1.2rem;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    cursor: pointer;
+    background: #283250;
+    border: 0.18rem solid #182032;
+    border-radius: 1.5rem;
+    box-shadow: 0 0.25rem 0 #182032;
+}
+
+#sound-button canvas {
+    margin: 0 auto;
+}
+
+/* Update scroll */
+
+#update {
+    position: absolute;
+    right: 1.6rem;
+    display: none;
+}
+
+#update-sprite {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+#update-text {
+    position: absolute;
+    overflow: hidden;
+    color: #4a2e14;
+}
+
+#update-track {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+}
+
+#update-head {
+    margin-bottom: 0.5em;
+    text-align: center;
+}
+
+#update-version {
+    display: inline-block;
+    padding: 0 0.7em;
+    font-family: "Fredoka", "Trebuchet MS", sans-serif;
+    font-size: 0.9em;
+    line-height: 1.5em;
+    color: #fff3d6;
+    background: #c0392b;
+    border: 0.14em solid #3b2412;
+    border-radius: 1em;
+}
+
+#update-title {
+    margin: 0.3em 0 0;
+    font-family: "Fredoka", "Trebuchet MS", sans-serif;
+    font-size: 1.35em;
+    line-height: 1.1;
+    color: #7a3b12;
+}
+
+.scroll-heading {
+    margin: 0.9em 0 0.35em;
+    padding-bottom: 0.2em;
+    font-family: "Fredoka", "Trebuchet MS", sans-serif;
+    font-size: 1.05em;
+    color: #9c3d12;
+    border-bottom: 0.14em dotted #b8925a;
+}
+
+.scroll-text {
+    margin: 0 0 0.5em;
+    font-size: 0.85em;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.scroll-list {
+    margin: 0 0 0.5em;
+    padding: 0;
+    list-style: none;
+}
+
+.scroll-item {
+    position: relative;
+    margin-bottom: 0.4em;
+    padding-left: 1em;
+    font-size: 0.85em;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.scroll-item:before {
+    content: "";
+    position: absolute;
+    left: 0.15em;
+    top: 0.45em;
+    width: 0.38em;
+    height: 0.38em;
+    background: #c0392b;
+    border: 0.08em solid #3b2412;
+}
+
+.scroll-signed {
+    padding-left: 1.5em;
+}
+
+.scroll-signed:before {
+    display: none;
+}
+
+.scroll-sign {
+    position: absolute;
+    left: 0;
+    top: 0.05em;
+    width: 1.1em;
+    height: 1.1em;
+    font-family: "Fredoka", "Trebuchet MS", sans-serif;
+    line-height: 1.1em;
+    text-align: center;
+    color: #3b2412;
+    border: 0.08em solid #3b2412;
+}
+
+.scroll-add {
+    background: #7cf06a;
+}
+
+.scroll-remove {
+    background: #ff8a7a;
+}
+
+.scroll-tag {
+    display: inline-block;
+    margin: 0 0.3em 0.3em 0;
+    padding: 0.05em 0.5em;
+    font-size: 0.8em;
+    color: #3b2412;
+    background: #ffd23f;
+    border: 0.1em solid #3b2412;
+}
+
+.scroll-text strong,
+.scroll-item strong {
+    color: #7a1f12;
+}

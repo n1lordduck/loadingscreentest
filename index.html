@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Duck's Server - Carregando</title>
+    <meta property="og:title" content="Duck's Server">
+    <meta property="og:description" content="Regras e tela de carregamento do Duck's Server">
+    <script>
+        window.DuckLog = [];
+        window.onerror = function (message, source, line) {
+            window.DuckLog.push(message + " @" + String(source).split("/").pop() + ":" + line);
+        };
+        if (/[?&]debug=1/.test(window.location.search)) {
+            setInterval(function () {
+                if (!document.body) return;
+                var box = document.getElementById("debug-log");
+                if (!box) {
+                    box = document.createElement("pre");
+                    box.id = "debug-log";
+                    box.style.cssText = "position:fixed;left:0;top:0;z-index:9999;margin:0;padding:6px;max-width:60%;background:#fff;color:#b00;font:14px monospace;white-space:pre-wrap";
+                    document.body.appendChild(box);
+                }
+                box.innerHTML = "";
+                box.appendChild(document.createTextNode(navigator.userAgent + "\n" + (window.DuckLog.length ? window.DuckLog.join("\n") : "sem erros")));
+            }, 500);
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+    <canvas id="scene"></canvas>
+
+    <header id="title">
+        <canvas id="title-duck"></canvas>
+        <div id="title-text">
+            <h1>Duck's Server</h1>
+            <p id="title-sub">Sandbox brasileiro</p>
+        </div>
+    </header>
+
+    <div id="chips">
+        <span class="chip" id="chip-map"></span>
+        <span class="chip" id="chip-mode"></span>
+    </div>
+
+    <section id="rule-cloud" class="rule-cloud">
+        <canvas id="rule-cloud-sprite"></canvas>
+        <div id="rule-text">
+            <div id="rule-inner">
+                <h2 id="rule-title"></h2>
+                <div id="rule-items"></div>
+            </div>
+        </div>
+    </section>
+    <div id="rule-dots"></div>
+
+    <div id="center-row">
+        <span class="badge badge-discord" id="discord"></span>
+        <span class="badge badge-slots" id="chip-slots"></span>
+    </div>
+
+    <section id="notice">
+        <div id="notice-badge"></div>
+        <div id="notice-qr"><canvas id="notice-qr-canvas"></canvas></div>
+        <div id="notice-body">
+            <h3 id="notice-title"></h3>
+            <p id="notice-text"></p>
+        </div>
+    </section>
+
+    <section id="update">
+        <canvas id="update-sprite"></canvas>
+        <div id="update-text">
+            <div id="update-track">
+                <header id="update-head">
+                    <span id="update-version"></span>
+                    <h3 id="update-title"></h3>
+                </header>
+                <div id="update-content"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="progress">
+        <div id="progress-head">
+            <span id="progress-status">Conectando ao servidor...</span>
+            <span id="progress-pct">0%</span>
+        </div>
+        <div id="progress-track">
+            <canvas id="progress-bar"></canvas>
+            <canvas id="progress-duck"></canvas>
+        </div>
+        <div id="progress-file">&nbsp;</div>
+    </section>
+
+    <button id="sound-button" type="button" title="Música">
+        <canvas id="sound-icon"></canvas>
+    </button>
+
+    <script src="js/data.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/sprites.js"></script>
+    <script src="js/scene.js"></script>
+    <script src="js/fx.js"></script>
+    <script src="js/scenes/lake.js"></script>
+    <script src="js/scenes/range.js"></script>
+    <script src="js/scenes/war.js"></script>
+    <script src="js/scenes/space.js"></script>
+    <script src="js/decor.js"></script>
+    <script src="js/tracks.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/rules.js"></script>
+    <script src="js/scroll.js"></script>
+    <script src="js/update.js"></script>
+    <script src="js/notice.js"></script>
+    <script src="js/bar.js"></script>
+    <script src="js/loading.js"></script>
+    <script src="js/gmod.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
