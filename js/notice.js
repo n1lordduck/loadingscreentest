@@ -1,0 +1,76 @@
+var Duck = window.Duck || {};
+window.Duck = Duck;
+
+Duck.Notice = (function () {
+    var GAP_PX = 24;
+    var QR_REM = 6.4;
+    var root, data;
+
+    function rootFontPx() {
+        return parseFloat(document.documentElement.style.fontSize) || 16;
+    }
+
+    function fillRich(el, text) {
+        var parts = text.split("**");
+        for (var i = 0; i < parts.length; i++) {
+            if (i % 2 === 1) {
+                var strong = document.createElement("strong");
+                strong.appendChild(document.createTextNode(parts[i]));
+                el.appendChild(strong);
+            } else {
+                el.appendChild(document.createTextNode(parts[i]));
+            }
+        }
+    }
+
+    function drawQr() {
+        var holder = document.getElementById("notice-qr");
+        if (!data.qr || !data.qr.length) {
+            holder.style.display = "none";
+            return;
+        }
+        Duck.Qr.draw(document.getElementById("notice-qr-canvas"), data.qr, QR_REM);
+        holder.style.display = "block";
+    }
+
+    function place(topPx) {
+        root.style.top = topPx + "px";
+        root.style.display = "block";
+    }
+
+    function fits() {
+        var card = root.getBoundingClientRect();
+        var cloud = document.getElementById("rule-cloud").getBoundingClientRect();
+        var clearOfCloud = cloud.left - card.right >= GAP_PX || card.bottom <= cloud.top;
+        return clearOfCloud;
+    }
+
+    function layout() {
+        if (!root) return;
+        drawQr();
+        root.style.visibility = "hidden";
+        place(8.5 * rootFontPx());
+        if (!fits()) root.style.display = "none";
+        root.style.visibility = "visible";
+    }
+
+    function bottomPx() {
+        if (!root || root.style.display === "none") return 0;
+        return root.offsetTop + root.offsetHeight;
+    }
+
+    function start() {
+        root = document.getElementById("notice");
+        data = Duck.Data.notice;
+        if (!data || !data.text) {
+            root.style.display = "none";
+            root = null;
+            return;
+        }
+        document.getElementById("notice-badge").appendChild(document.createTextNode(data.badge || "!"));
+        document.getElementById("notice-title").appendChild(document.createTextNode(data.title));
+        fillRich(document.getElementById("notice-text"), data.text);
+    }
+
+    return { start: start, layout: layout, bottomPx: bottomPx };
+})();
