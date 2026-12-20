@@ -4,8 +4,12 @@ window.Duck = Duck;
 Duck.Scene = (function () {
     var Sprites = Duck.Sprites;
 
-    var canvas, ctx, buffer, bctx;
+    var FRAME_MS = 1000 / 30;
+
+    var canvas, bctx, skyLayer, landLayer;
     var lw = 0, lh = 0, px = 4;
+    var layersDirty = true;
+    var lastFrame = 0;
     var cheering = false;
     var startTime = 0;
 
@@ -51,14 +55,14 @@ Duck.Scene = (function () {
 
     function resize() {
         px = pixelScale();
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        lw = Math.ceil(canvas.width / px);
-        lh = Math.ceil(canvas.height / px);
-        buffer.width = lw;
-        buffer.height = lh;
-        Sprites.disableSmoothing(ctx);
+        lw = Math.ceil(window.innerWidth / px);
+        lh = Math.ceil(window.innerHeight / px);
+        canvas.width = lw;
+        canvas.height = lh;
+        canvas.style.width = lw * px + "px";
+        canvas.style.height = lh * px + "px";
         Sprites.disableSmoothing(bctx);
+        layersDirty = true;
         if (Duck.onScaleChanged) Duck.onScaleChanged(px);
     }
 
@@ -92,14 +96,14 @@ Duck.Scene = (function () {
         }
     }
 
-    function drawSky() {
-        var grad = bctx.createLinearGradient(0, 0, 0, lh);
+    function drawSky(c) {
+        var grad = c.createLinearGradient(0, 0, 0, lh);
         var sky = theme().sky;
         grad.addColorStop(0, sky[0]);
         grad.addColorStop(0.7, sky[1]);
         grad.addColorStop(1, sky[2]);
-        bctx.fillStyle = grad;
-        bctx.fillRect(0, 0, lw, lh);
+        c.fillStyle = grad;
+        c.fillRect(0, 0, lw, lh);
     }
 
     function drawSun(t) {
@@ -122,15 +126,15 @@ Duck.Scene = (function () {
         return hill.a * Math.sin(x / hill.period + hill.phase) + hill.b * Math.sin(x / hill.period2 + hill.phase * 2);
     }
 
-    function drawHills() {
+    function drawHills(c) {
         for (var i = 0; i < HILLS.length; i++) {
             var hill = HILLS[i];
             for (var x = 0; x < lw; x++) {
                 var top = Math.round(hill.base * lh - hillHeight(hill, x));
-                bctx.fillStyle = theme().hills[i][1];
-                bctx.fillRect(x, top, 1, 1);
-                bctx.fillStyle = theme().hills[i][0];
-                bctx.fillRect(x, top + 1, 1, lh - top);
+                c.fillStyle = theme().hills[i][1];
+                c.fillRect(x, top, 1, 1);
+                c.fillStyle = theme().hills[i][0];
+                c.fillRect(x, top + 1, 1, lh - top);
             }
         }
     }
@@ -139,14 +143,14 @@ Duck.Scene = (function () {
         return lh - 22;
     }
 
-    function drawGround() {
+    function drawGround(c) {
         var gy = groundTop();
         var img = Sprites.get("grass");
-        bctx.fillStyle = theme().ground;
-        bctx.fillRect(0, gy + 8, lw, lh - gy);
+        c.fillStyle = theme().ground;
+        c.fillRect(0, gy + 8, lw, lh - gy);
         if (!img) return;
         for (var x = 0; x < lw; x += img.naturalWidth) {
-            bctx.drawImage(img, 0, 0, img.naturalWidth, 9, x, gy, img.naturalWidth, 9);
+            c.drawImage(img, 0, 0, img.naturalWidth, 9, x, gy, img.naturalWidth, 9);
         }
     }
 
@@ -180,24 +184,45 @@ Duck.Scene = (function () {
         }
     }
 
+    function newLayer() {
+        var layer = document.createElement("canvas");
+        layer.width = lw;
+        layer.height = lh;
+        var lctx = layer.getContext("2d");
+        Sprites.disableSmoothing(lctx);
+        return { canvas: layer, ctx: lctx };
+    }
+
+    function buildLayers() {
+        skyLayer = newLayer();
+        landLayer = newLayer();
+        drawSky(skyLayer.ctx);
+        drawHills(landLayer.ctx);
+        if (!theme().noGround) drawGround(landLayer.ctx);
+        layersDirty = false;
+    }
+
+    function invalidate() {
+        layersDirty = true;
+    }
+
     function frame() {
-        if (lw < 1 || lh < 1) {
-            schedule();
-            return;
-        }
+        schedule();
+        var stamp = now() * 1000;
+        if (document.hidden || stamp - lastFrame < FRAME_MS - 2) return;
+        lastFrame = stamp;
+        if (lw < 1 || lh < 1) return;
+        if (layersDirty) buildLayers();
         var t = now() - startTime;
         var e = env();
-        drawSky();
+        bctx.drawImage(skyLayer.canvas, 0, 0);
         Duck.Decor.back(bctx, t, e);
         drawSun(t);
         if (!theme().noClouds) drawClouds(t);
-        drawHills();
-        if (!theme().noGround) drawGround();
+        bctx.drawImage(landLayer.canvas, 0, 0);
         Duck.Decor.ground(bctx, t, e);
         drawParade(t);
         Duck.Decor.front(bctx, t, e);
-        ctx.drawImage(buffer, 0, 0, lw * px, lh * px);
-        schedule();
     }
 
     function schedule() {
@@ -210,9 +235,7 @@ Duck.Scene = (function () {
 
     function start(canvasEl) {
         canvas = canvasEl;
-        ctx = canvas.getContext("2d");
-        buffer = document.createElement("canvas");
-        bctx = buffer.getContext("2d");
+        bctx = canvas.getContext("2d", { alpha: false });
         startTime = now();
         resize();
         window.addEventListener("resize", resize);
@@ -227,5 +250,5 @@ Duck.Scene = (function () {
         return px;
     }
 
-    return { start: start, setCheering: setCheering, scale: scale };
+    return { start: start, setCheering: setCheering, scale: scale, invalidate: invalidate };
 })();
