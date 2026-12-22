@@ -56,56 +56,88 @@ Duck.Data = {
     },
 
     update: {
-        version: "v4.1.0",
-        title: "Ho Ho Hooo!",
+        version: "v4.2.0",
+        title: "Então é Natal",
         sections: [
             { title: "Novidades", blocks: [
-                { text: "O Natal chegou no servidor! Eventos de mundo novos que aparecem sozinhos no mapa, telefones públicos com missões, a loja toda de Natal, músicas novas feitas do zero, e minha dor entregue como um update." },
-                { text: "Vai ter mais coisas durante o mês, e o evento dura até janeiro. Isso aqui é um testezinho pra ver o que vocês acham dos eventos e eu fazer mais." }
+                { text: "Update grande: emotes, redesign do scoreboard, reembolso na loja, mais eventos de Natal e bastante correção. Testem e mandem feedback!" }
+            ]},
+            { title: "Duck Emotes", blocks: [
+                { text: "Remake do ActMod pro Duck's, bem mais leve." },
+                { items: [
+                    "Segure H pra abrir a roda, botão direito abre a lista completa com busca, categorias e favoritos",
+                    "Músicas, sons, partículas e props",
+                    "Menu novo no visual do Duck's",
+                    "Limite de spam, pra ninguém usar emote pra travar os outros",
+                    "O conteúdo baixa pela CDN quando precisa, não na tela de entrada"
+                ]}
+            ]},
+            { title: "Duck's Scoreboard", blocks: [
+                { items: [
+                    "Redesign",
+                    "Destaque pra apoiador e pra você",
+                    "Ordenação clicando no cabeçalho",
+                    "Aguenta melhor o servidor cheio"
+                ]}
+            ]},
+            { title: "Duck's Store", blocks: [
+                { items: [
+                    "Reembolso: até 30 minutos depois da compra",
+                    "Tigrinho adicionado",
+                    "Interface nova"
+                ]}
+            ]},
+            { title: "Medalhões", blocks: [
+                { items: [
+                    "!medalhoes agora é uma tela de cards, é só clicar pra equipar",
+                    "Na virada do ano cada um ganha um medalhão único da retrospectiva"
+                ]}
             ]},
             { title: "World Events", blocks: [
-                { text: "São eventos que acontecem entre períodos, com cutscenes e uma questline, e um boss normalmente." },
                 { items: [
-                    "6 eventos de Natal que aparecem sozinhos pelo mapa durante o mês todo, cada um com cutscene, música própria e recompensa. Nenhum é igual ao outro, e vocês vão ter que descobrir quais são!",
-                    "O primeiro aparece uns 20 minutos depois do servidor ligar, e depois de cada um tem 30 minutos de descanso. Só um evento por vez.",
-                    "Quem estiver longe não recebe música nem HUD do evento, só quem participa ou está perto."
+                    "O Natal agora vai até o fim de janeiro",
+                    "A Ceia dos Patos: na noite do dia 24 a mesa tá posta, e tem presente na virada",
+                    "Tem alguém com chifres e uma lista atrás de vocês...",
+                    "Modo build fica fora das cutscenes, dos avisos de ataque e não perde o veículo"
                 ]}
             ]},
-            { title: "Telefones", blocks: [
+            { title: "Bestiário", blocks: [
                 { items: [
-                    "Telefones públicos aparecem pelo mapa, bem longe uns dos outros, e tocam quando você chega perto.",
-                    "7 missões por enquanto, com recompensa em DuckPoints. Quem está no modo build não consegue usar.",
-                    "Enquanto um evento de Natal está rolando, os telefones somem."
+                    "Os chefes, os ataques e o lore de cada um num lugar só"
                 ]}
             ]},
-            { title: "Duck's Store: Natal", blocks: [
+            { title: "Tela de morte", blocks: [
                 { items: [
-                    "Dezembro virou a temporada de Natal da loja: os doces viram bengalas doces, e a loja ganhou neve e pisca-pisca.",
-                    "5 nameplates de Natal novas: Nevasca de Natal, Pisca-Pisca, Enfeites de Natal, Bengalas Penduradas e Trenó Voador. Mais estão vindo.",
-                    "Espírito de Natal por 100k de bengalas.",
-                    "Abas com itens novos agora mostram um NEW até você abrir, e a loja guarda o catálogo no seu PC pra abrir mais rápido.",
-                    "Os itens de Natal só ficam compráveis em dezembro, mas continuam equipáveis pra sempre por quem comprou."
+                    "Tela de morte própria do Duck's, no lugar do Crossfire"
                 ]}
             ]},
-            { title: "iFruit (celular do GTA 6)", blocks: [
+            { title: "Duck's Achievements", blocks: [
                 { items: [
-                    "Puxa pra baixo e abre o painel. Tela de bloqueio com papel de parede, notificações, senha e padrão de toque.",
-                    "Painel rápido com modo avião, não perturbe e silencioso. Toques e avisos configuráveis, e traduções automáticas.",
-                    "App Telefone com Recentes, Favoritos e Contatos, chamadas de voz e círculos de contatos: normal, amigo, amigo próximo e bloqueado.",
-                    "WhatUp com confirmação de envio e leitura, aviso de digitando, status com texto ou foto e bloqueio de verdade.",
-                    "Calculadora, Notas, Lembretes, Clima, WAiNK e Configurações. Dá pra organizar os apps com várias páginas.",
-                    "No servidor o BuckMe saiu e entrou o Pix, pra mandar DuckPoints entre jogadores direto pelo celular.",
-                    "Modelos e texturas do celular vão pelo CDN, comprimidos, então a entrada no servidor não fica mais pesada."
+                    "Kills de besta, granada, RPG e SLAM voltaram a contar",
+                    "Conquistas de desfibrilador, Beretta e revólver consertadas",
+                    "O Colecionador e a medalha lendária agora dão pra pegar",
+                    "Entidades marcadas do mapa voltam depois do restart",
+                    "Progresso salvo com mais segurança e com backup"
                 ]}
-            ]},
-            { title: "Músicas e sons", blocks: [
-                { items: ["Trilhas novas feitas do zero pros eventos.", "Efeitos sonoros novos."]}
             ]},
             { title: "Otimização", blocks: [
                 { items: [
-                    "Os sons do Natal foram comprimidos, de 9 MB pra 5,8 MB. O download na hora de entrar ficou bem mais leve.",
-                    "Os modelos e as texturas dos eventos foram reduzidos e já vão junto, sem precisar baixar nada da Workshop.",
-                    "Nada dos eventos pode ser pego com physgun nem mexido com a toolgun."
+                    "Entrar no servidor está mais rápido, o Lua agora baixa em pacotes (99s -> 36s nos meus testes)",
+                    "O Addon Share não força mais downloads desnecessários",
+                    "Texturas menores, TacRP e extras num pacote só"
+                ]}
+            ]},
+            { title: "Outros", blocks: [
+                { items: [
+                    "Aviso no Discord quando o servidor bate certas quantias de players"
+                ]}
+            ]},
+            { title: "Addons - Sandbox", blocks: [
+                { items: [
+                    "- Crossfire Death Screen",
+                    "+ Duck Emotes",
+                    "+ Bestiário",
+                    "+ Duck Deathscreen"
                 ]}
             ]}
         ]
