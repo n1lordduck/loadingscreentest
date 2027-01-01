@@ -3,8 +3,6 @@ window.Duck = Duck;
 
 Duck.Background = (function () {
     var SECONDS = 9;
-    var queue = [];
-    var current = -1;
 
     function path(index) {
         var number = index + 1;
@@ -15,28 +13,8 @@ Duck.Background = (function () {
         Duck.Dom.byId("background").style.backgroundImage = "url(" + path(index) + ")";
     }
 
-    function shuffle(list) {
-        for (var i = list.length - 1; i > 0; i--) {
-            var other = Math.floor(Math.random() * (i + 1));
-            var kept = list[i];
-            list[i] = list[other];
-            list[other] = kept;
-        }
-        return list;
-    }
-
-    function newRound() {
-        var list = [];
-        for (var i = 0; i < Duck.Data.backgrounds; i++) list.push(i);
-        shuffle(list);
-        if (list[list.length - 1] === current) list.reverse();
-        return list;
-    }
-
     function takeNext() {
-        if (!queue.length) queue = newRound();
-        current = queue.pop();
-        return current;
+        return Duck.Queue.next(Duck.Data.backgrounds);
     }
 
     function scheduleNext() {
